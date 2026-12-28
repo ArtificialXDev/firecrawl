@@ -47,4 +47,12 @@ describe("parseMarkdown", () => {
       await expect(parseMarkdown(html)).resolves.toBe(expected);
     }
   });
+
+  it("should keep the indentation of code blocks after a list item with code", async () => {
+    const html =
+      "<div><ul><li>x<pre>- a</pre></li></ul><pre>jobs:\n  build:\n    steps: 1</pre></div>";
+    await expect(parseMarkdown(html)).resolves.toBe(
+      "- x\n\n```\n- a\n```\n\n\n```\njobs:\n  build:\n    steps: 1\n```",
+    );
+  });
 });
